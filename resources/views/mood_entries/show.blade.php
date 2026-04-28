@@ -38,6 +38,13 @@
             <div class="border p-3 bg-light">
                 {{ $moodEntry->note ?? 'No note provided.' }}
             </div>
+            <p class="mt-3"><strong>Attachment:</strong>
+                @if($moodEntry->attachment_path)
+                    <a href="{{ asset('storage/'.$moodEntry->attachment_path) }}" target="_blank">Open uploaded file</a>
+                @else
+                    No file uploaded.
+                @endif
+            </p>
 
             @if($moodEntry->visibility === 'psychologist' && ((int) $moodEntry->user_id === (int) auth()->id() || auth()->user()->can('comment_on_mood_entries')))
                 <hr>

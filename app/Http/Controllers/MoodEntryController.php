@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ModeratorReplyMail;
 use App\Models\MoodEntry;
 use App\Models\MoodEntryMessage;
+use Throwable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class MoodEntryController extends Controller
 {
@@ -54,9 +58,14 @@ class MoodEntryController extends Controller
             'mood_type'   => 'required|string',
             'mood_level'  => 'required|integer|min:1|max:5',
             'note'        => 'nullable|string',
+            'attachment'  => 'nullable|file|mimes:jpg,jpeg,png,pdf,doc,docx|max:5120',
             'entry_date'  => 'required|date',
             'visibility'  => 'required|string|in:private,psychologist,public',
         ]);
+
+        if ($request->hasFile('attachment')) {
+            $validated['attachment_path'] = $request->file('attachment')->store('uploads', 'public');
+        }
 
         $validated['user_id'] = Auth::id();
         MoodEntry::create($validated);
@@ -86,9 +95,17 @@ class MoodEntryController extends Controller
             'mood_type'   => 'required|string',
             'mood_level'  => 'required|integer|min:1|max:5',
             'note'        => 'nullable|string',
+            'attachment'  => 'nullable|file|mimes:jpg,jpeg,png,pdf,doc,docx|max:5120',
             'entry_date'  => 'required|date',
             'visibility'  => 'required|string|in:private,psychologist,public',
         ]);
+
+        if ($request->hasFile('attachment')) {
+            if ($moodEntry->attachment_path) {
+                Storage::disk('public')->delete($moodEntry->attachment_path);
+            }
+            $validated['attachment_path'] = $request->file('attachment')->store('uploads', 'public');
+        }
 
         $moodEntry->update($validated);
 
@@ -99,6 +116,9 @@ class MoodEntryController extends Controller
     public function destroy(MoodEntry $moodEntry)
     {
         $this->authorize('delete', $moodEntry);
+        if ($moodEntry->attachment_path) {
+            Storage::disk('public')->delete($moodEntry->attachment_path);
+        }
         $moodEntry->delete();
         return redirect()->route('mood_entries.index')
                          ->with('success', 'Entry deleted!');
@@ -120,11 +140,20 @@ class MoodEntryController extends Controller
         $isModerator = $user->can('comment_on_mood_entries');
         abort_unless($isOwner || $isModerator, 403);
 
-        MoodEntryMessage::create([
+        $message = MoodEntryMessage::create([
             'mood_entry_id' => $moodEntry->id,
             'user_id' => $user->id,
             'message' => $request->input('message'),
         ]);
+
+        $recipient = $this->extractEmailAddress($moodEntry->user?->email);
+        if ($isModerator && $recipient) {
+            try {
+                Mail::to($recipient)->send(new ModeratorReplyMail($moodEntry, $message));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
 
         return redirect()->route('mood_entries.show', $moodEntry)
             ->with('success', 'Message has been saved.');
@@ -140,5 +169,28 @@ class MoodEntryController extends Controller
         $message->delete();
 
         return redirect()->route('mood_entries.show', $moodEntry)->with('success', 'Your reply has been deleted.');
+    }
+
+    private function extractEmailAddress(?string $rawEmail): ?string
+    {
+        if (!$rawEmail) {
+            return null;
+        }
+
+        if (filter_var($rawEmail, FILTER_VALIDATE_EMAIL)) {
+            return $rawEmail;
+        }
+
+        if (preg_match('/mailto:([^)\s>]+)/i', $rawEmail, $matches)) {
+            $candidate = trim($matches[1]);
+            return filter_var($candidate, FILTER_VALIDATE_EMAIL) ? $candidate : null;
+        }
+
+        if (preg_match('/([A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,})/i', $rawEmail, $matches)) {
+            $candidate = trim($matches[1]);
+            return filter_var($candidate, FILTER_VALIDATE_EMAIL) ? $candidate : null;
+        }
+
+        return null;
     }
 }

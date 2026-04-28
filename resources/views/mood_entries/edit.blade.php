@@ -25,7 +25,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('mood_entries.update', $moodEntry) }}" method="POST">
+                    <form action="{{ route('mood_entries.update', $moodEntry) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -57,6 +57,13 @@
                         <div class="mb-3">
                             <label class="form-label">Note</label>
                             <textarea name="note" rows="4" class="form-control">{{ old('note', $moodEntry->note) }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Attachment (optional)</label>
+                            <input type="file" name="attachment" class="form-control" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                            @if($moodEntry->attachment_path)
+                                <small class="text-muted d-block mt-1">Current file: {{ basename($moodEntry->attachment_path) }}</small>
+                            @endif
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Privacy</label>

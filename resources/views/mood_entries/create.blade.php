@@ -25,7 +25,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('mood_entries.store') }}" method="POST">
+                    <form action="{{ route('mood_entries.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="mb-3">
@@ -57,6 +57,10 @@
                         <div class="mb-3">
                             <label class="form-label">Note</label>
                             <textarea name="note" rows="4" class="form-control">{{ old('note') }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Attachment (optional)</label>
+                            <input type="file" name="attachment" class="form-control" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Privacy</label>

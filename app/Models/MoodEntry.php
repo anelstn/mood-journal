@@ -17,6 +17,7 @@ class MoodEntry extends Model
         'mood_type',
         'mood_level',
         'note',
+        'attachment_path',
         'entry_date',
         'visibility',
         'user_id',
@@ -37,6 +38,7 @@ class MoodEntry extends Model
             'mood_type' => 'required|string|in:happy,sad,angry,relaxed,anxious',
             'mood_level' => 'required|integer|min:1|max:5',
             'note' => 'nullable|string',
+            'attachment_path' => 'nullable|string',
             'entry_date' => 'required|date',
             'visibility' => 'required|string|in:private,psychologist,public',
         ];
