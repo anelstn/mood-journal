@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\MoodEntryController;
+use App\Http\Controllers\MailDemoController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -18,6 +19,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/home', [PageController::class, 'home'])->name('home');
     Route::post('/logout', [PageController::class, 'logout'])->name('logout');
+    Route::get('/mail/demo', [MailDemoController::class, 'index'])->name('mail.demo');
+    Route::post('/mail/demo', [MailDemoController::class, 'send'])->name('mail.demo.send');
 
     Route::get('/mood_entries', [MoodEntryController::class, 'index'])
         ->middleware('permission:view_own_mood_entries|view_public_mood_entries|view_psychologist_mood_entries')

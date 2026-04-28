@@ -41,6 +41,7 @@
                     <th>Level (1-5)</th>
                     <th>Visibility</th>
                     <th>Note</th>
+                    <th>Attachment</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -63,6 +64,13 @@
                         @endif
                     </td>
                     <td>{{ Str::limit($entry->note, 60) }}</td>
+                    <td>
+                        @if($entry->attachment_path)
+                            <a href="{{ asset('storage/'.$entry->attachment_path) }}" target="_blank" class="btn btn-sm btn-outline-primary">Open</a>
+                        @else
+                            <span class="text-muted">None</span>
+                        @endif
+                    </td>
                     <td>
                         <a href="{{ route('mood_entries.show', $entry) }}" class="btn btn-sm btn-info">View</a>
                         @if(auth()->user()->can('comment_on_mood_entries') && $entry->visibility === 'psychologist')

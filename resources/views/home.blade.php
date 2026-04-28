@@ -25,6 +25,7 @@
                 @canany(['view_own_mood_entries', 'view_public_mood_entries', 'view_psychologist_mood_entries'])
                     <a href="{{ route('mood_entries.index') }}" class="btn btn-outline-success">Open Mood Entries</a>
                 @endcanany
+                <a href="{{ route('mail.demo') }}" class="btn btn-outline-dark">Email Demo</a>
                 @can('view_ads')
                     <button id="showAd" class="btn btn-primary">Show Advertisement</button>
                 @endcan
