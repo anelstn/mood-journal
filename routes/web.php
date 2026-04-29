@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\MoodEntryController;
 use App\Http\Controllers\MailDemoController;
+use App\Http\Controllers\LocalizationController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -14,6 +15,7 @@ Route::post('/login', [PageController::class, 'login'])->name('login.post');
 
 Route::get('/register', [PageController::class, 'showRegister'])->name('register');
 Route::post('/register', [PageController::class, 'register'])->name('register.post');
+Route::get('/locale/{locale}', [LocalizationController::class, 'switch'])->name('locale.switch');
 
 Route::middleware('auth')->group(function () {
 

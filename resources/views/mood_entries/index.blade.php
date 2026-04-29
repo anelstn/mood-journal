@@ -1,48 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
-    <title>My Mood Entries</title>
+    <title>{{ __('lang.mood_entries_title') }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 <div class="container mt-4">
+    @include('partials.language-switcher')
 
-    <h1 class="mb-4">My Mood Entries</h1>
+    <h1 class="mb-4">{{ __('lang.mood_entries_title') }}</h1>
     @if($premiumStats)
         <div class="alert alert-primary">
-            <strong>Premium Analytics:</strong>
-            Entries: {{ $premiumStats['entries_count'] }},
-            Average mood: {{ $premiumStats['avg_level'] }},
-            Good mood days (4-5): {{ $premiumStats['best_mood_days'] }}
+            <strong>
+                {{ __('lang.premium_block', ['entries' => $premiumStats['entries_count'], 'avg' => $premiumStats['avg_level'], 'good' => $premiumStats['best_mood_days']]) }}
+            </strong>
         </div>
     @endif
 
     @can('create_mood_entries')
-        <a href="{{ route('mood_entries.create') }}" class="btn btn-primary mb-3">Add New Entry</a>
+        <a href="{{ route('mood_entries.create') }}" class="btn btn-primary mb-3">{{ __('lang.add_new_entry') }}</a>
     @endcan
-    <a href="{{ route('home') }}" class="btn btn-secondary mb-3">Back to Home</a>
+    <a href="{{ route('home') }}" class="btn btn-secondary mb-3">{{ __('lang.back_to_home') }}</a>
 
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
     @if ($entries->isEmpty())
-        <div class="alert alert-info">No entries yet. Create your first one!</div>
+        <div class="alert alert-info">{{ __('lang.no_entries') }}</div>
     @else
         <table class="table table-striped table-hover">
             <thead class="table-dark">
                 <tr>
-                    <th>Date</th>
+                    <th>{{ __('lang.date') }}</th>
                     @can('view_psychologist_mood_entries')
-                        <th>Owner</th>
+                        <th>{{ __('lang.owner') }}</th>
                     @endcan
-                    <th>Mood Type</th>
-                    <th>Level (1-5)</th>
-                    <th>Visibility</th>
-                    <th>Note</th>
-                    <th>Attachment</th>
-                    <th>Actions</th>
+                    <th>{{ __('lang.mood_type') }}</th>
+                    <th>{{ __('lang.mood_level') }}</th>
+                    <th>{{ __('lang.visibility') }}</th>
+                    <th>{{ __('lang.note') }}</th>
+                    <th>{{ __('lang.attachment') }}</th>
+                    <th>{{ __('lang.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -50,42 +50,42 @@
                 <tr>
                     <td>{{ $entry->entry_date->format('Y-m-d') }}</td>
                     @can('view_psychologist_mood_entries')
-                        <td>{{ $entry->user?->name ?? 'Unknown user' }}</td>
+                        <td>{{ $entry->user?->name ?? __('lang.unknown_user') }}</td>
                     @endcan
-                    <td><span class="badge bg-primary">{{ ucfirst($entry->mood_type) }}</span></td>
+                    <td><span class="badge bg-primary">{{ __('lang.moods.' . $entry->mood_type) }}</span></td>
                     <td><strong>{{ $entry->mood_level }}</strong></td>
                     <td>
                         @if($entry->visibility === 'private')
-                            <span class="badge bg-secondary">Private</span>
+                            <span class="badge bg-secondary">{{ __('lang.private') }}</span>
                         @elseif($entry->visibility === 'psychologist')
-                            <span class="badge bg-warning text-dark">Psychologist</span>
+                            <span class="badge bg-warning text-dark">{{ __('lang.psychologist') }}</span>
                         @else
-                            <span class="badge bg-success">Public</span>
+                            <span class="badge bg-success">{{ __('lang.public') }}</span>
                         @endif
                     </td>
                     <td>{{ Str::limit($entry->note, 60) }}</td>
                     <td>
                         @if($entry->attachment_path)
-                            <a href="{{ asset('storage/'.$entry->attachment_path) }}" target="_blank" class="btn btn-sm btn-outline-primary">Open</a>
+                            <a href="{{ asset('storage/'.$entry->attachment_path) }}" target="_blank" class="btn btn-sm btn-outline-primary">{{ __('lang.open') }}</a>
                         @else
-                            <span class="text-muted">None</span>
+                            <span class="text-muted">{{ __('lang.none') }}</span>
                         @endif
                     </td>
                     <td>
-                        <a href="{{ route('mood_entries.show', $entry) }}" class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('mood_entries.show', $entry) }}" class="btn btn-sm btn-info">{{ __('lang.view') }}</a>
                         @if(auth()->user()->can('comment_on_mood_entries') && $entry->visibility === 'psychologist')
-                            <a href="{{ route('mood_entries.show', $entry) }}" class="btn btn-sm btn-success">Reply</a>
+                            <a href="{{ route('mood_entries.show', $entry) }}" class="btn btn-sm btn-success">{{ __('lang.reply') }}</a>
                         @endif
                         @can('update', $entry)
-                            <a href="{{ route('mood_entries.edit', $entry) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{{ route('mood_entries.edit', $entry) }}" class="btn btn-sm btn-warning">{{ __('lang.edit') }}</a>
                         @endcan
                         @can('delete', $entry)
                             <form action="{{ route('mood_entries.destroy', $entry) }}" method="POST" style="display:inline;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-danger"
-                                        onclick="return confirm('Are you sure you want to delete this entry?')">
-                                    Delete
+                                        onclick="return confirm('{{ __('lang.confirm_delete_entry') }}')">
+                                    {{ __('lang.delete') }}
                                 </button>
                             </form>
                         @endcan

@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
-    <title>Email Demo</title>
+    <title>{{ __('lang.email_demo') }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 <div class="container py-5">
     <div class="card shadow mx-auto" style="max-width: 760px;">
         <div class="card-header bg-primary text-white">
-            <h4 class="mb-0">Send E-mail (SMTP Demo)</h4>
+            <h4 class="mb-0">{{ __('lang.send_email') }} (SMTP Demo)</h4>
         </div>
         <div class="card-body">
+            @include('partials.language-switcher')
             @if (session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
@@ -31,7 +32,7 @@
             <form method="POST" action="{{ route('mail.demo.send') }}">
                 @csrf
                 <div class="mb-3">
-                    <label class="form-label">Recipient Email</label>
+                    <label class="form-label">{{ __('lang.recipient_email') }}</label>
                     <input
                         type="email"
                         name="receiver_email"
@@ -41,19 +42,19 @@
                         required
                     >
                     <div class="form-text">
-                        Enter any valid email address. Example: anel.sultanbek@narxoz.kz
+                        {{ __('lang.recipient_help', ['email' => 'anel.sultanbek@narxoz.kz']) }}
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Subject</label>
+                    <label class="form-label">{{ __('lang.subject') }}</label>
                     <input type="text" name="subject" class="form-control" required value="{{ old('subject') }}">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Message</label>
+                    <label class="form-label">{{ __('lang.message') }}</label>
                     <textarea name="message" rows="6" class="form-control" required>{{ old('message') }}</textarea>
                 </div>
-                <button class="btn btn-success" type="submit">Send Email</button>
-                <a href="{{ route('home') }}" class="btn btn-secondary">Back</a>
+                <button class="btn btn-success" type="submit">{{ __('lang.send_email') }}</button>
+                <a href="{{ route('home') }}" class="btn btn-secondary">{{ __('lang.back') }}</a>
             </form>
         </div>
     </div>
