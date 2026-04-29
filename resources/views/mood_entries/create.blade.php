@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
-    <title>New Mood Entry</title>
+    <title>{{ __('lang.new_mood_entry') }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 <div class="container mt-5">
+    @include('partials.language-switcher')
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow">
                 <div class="card-header bg-primary text-white">
-                    <h3>New Mood Entry</h3>
+                    <h3>{{ __('lang.new_mood_entry') }}</h3>
                 </div>
                 <div class="card-body">
 
@@ -29,51 +30,51 @@
                         @csrf
 
                         <div class="mb-3">
-                            <label class="form-label">Entry Date</label>
+                            <label class="form-label">{{ __('lang.entry_date') }}</label>
                             <input type="date" name="entry_date" 
                                    class="form-control" 
                                    value="{{ old('entry_date', now()->format('Y-m-d')) }}" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Mood Type</label>
+                            <label class="form-label">{{ __('lang.mood_type') }}</label>
                             <select name="mood_type" class="form-select" required>
-                                <option value="">Select mood...</option>
-                                <option value="happy">Happy</option>
-                                <option value="sad">Sad</option>
-                                <option value="angry">Angry</option>
-                                <option value="relaxed">Relaxed</option>
-                                <option value="anxious">Anxious</option>
+                                <option value="">{{ __('lang.select_mood') }}</option>
+                                <option value="happy">{{ __('lang.moods.happy') }}</option>
+                                <option value="sad">{{ __('lang.moods.sad') }}</option>
+                                <option value="angry">{{ __('lang.moods.angry') }}</option>
+                                <option value="relaxed">{{ __('lang.moods.relaxed') }}</option>
+                                <option value="anxious">{{ __('lang.moods.anxious') }}</option>
                             </select>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Mood Level (1-5)</label>
+                            <label class="form-label">{{ __('lang.mood_level') }}</label>
                             <input type="number" name="mood_level" min="1" max="5" 
                                    class="form-control" 
                                    value="{{ old('mood_level', 3) }}" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Note</label>
+                            <label class="form-label">{{ __('lang.note') }}</label>
                             <textarea name="note" rows="4" class="form-control">{{ old('note') }}</textarea>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Attachment (optional)</label>
+                            <label class="form-label">{{ __('lang.attachment') }} ({{ __('lang.optional') }})</label>
                             <input type="file" name="attachment" class="form-control" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Privacy</label>
+                            <label class="form-label">{{ __('lang.privacy') }}</label>
                             <select name="visibility" class="form-select" required>
-                                <option value="private" @selected(old('visibility', 'private') === 'private')>Private (only me)</option>
-                                <option value="psychologist" @selected(old('visibility') === 'psychologist')>Show psychologist (me + moderator)</option>
-                                <option value="public" @selected(old('visibility') === 'public')>Public (visible to all users)</option>
+                                <option value="private" @selected(old('visibility', 'private') === 'private')>{{ __('lang.privacy_private') }}</option>
+                                <option value="psychologist" @selected(old('visibility') === 'psychologist')>{{ __('lang.privacy_psychologist') }}</option>
+                                <option value="public" @selected(old('visibility') === 'public')>{{ __('lang.privacy_public') }}</option>
                             </select>
                         </div>
 
                         <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-success btn-lg">Save Entry</button>
-                            <a href="{{ route('mood_entries.index') }}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-success btn-lg">{{ __('lang.save_entry') }}</button>
+                            <a href="{{ route('mood_entries.index') }}" class="btn btn-secondary">{{ __('lang.cancel') }}</a>
                         </div>
                     </form>
                 </div>
