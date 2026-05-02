@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('lang.login') }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('css/responsive.css') }}" rel="stylesheet">
 </head>
-<body class="bg-light">
-<div class="container py-5">
-    <div class="card p-4 shadow mx-auto" style="max-width:400px;">
+<body>
+<div class="auth-page">
+    <div class="card p-4 auth-card">
         @include('partials.language-switcher')
-        <h3 class="text-center mb-3">{{ __('lang.login') }}</h3>
+        <h3 class="text-center mb-3 auth-title">{{ __('lang.login') }}</h3>
         @if (session('error'))
             <div class="alert alert-danger">{{ session('error') }}</div>
         @endif

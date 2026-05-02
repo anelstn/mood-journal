@@ -2,8 +2,10 @@
 <html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('lang.mood_entries_title') }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('css/responsive.css') }}" rel="stylesheet">
 </head>
 <body class="bg-light">
 <div class="container mt-4">
@@ -30,6 +32,7 @@
     @if ($entries->isEmpty())
         <div class="alert alert-info">{{ __('lang.no_entries') }}</div>
     @else
+        <div class="table-wrap">
         <table class="table table-striped table-hover">
             <thead class="table-dark">
                 <tr>
@@ -94,6 +97,7 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
     @endif
 
 </div>
