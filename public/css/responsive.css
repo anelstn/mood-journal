@@ -1,0 +1,68 @@
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img, video, canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.responsive-title {
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    line-height: 1.2;
+}
+
+.responsive-lead {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+}
+
+.auth-card {
+    width: min(92vw, 560px);
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+    background: linear-gradient(180deg, #f8fbff 0%, #eef3fb 100%);
+}
+
+.auth-title {
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 991.98px) {
+    .sticky-ad {
+        position: static !important;
+        top: auto !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .mobile-stack .btn,
+    .mobile-stack .btn-group,
+    .mobile-stack form {
+        width: 100%;
+    }
+
+    .auth-page {
+        align-items: flex-start;
+        padding-top: 32px;
+    }
+
+    .auth-card {
+        width: 96%;
+        border-radius: 12px;
+    }
+}

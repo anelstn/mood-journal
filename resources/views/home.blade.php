@@ -2,8 +2,10 @@
 <html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('lang.app_name') }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('css/responsive.css') }}" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
     <style>
@@ -32,8 +34,8 @@
     <div class="row g-4 align-items-start">
         <div class="col-lg-8">
             <div class="card top-card p-4">
-                <h1 class="mb-3">{{ __('lang.app_name') }}</h1>
-                <p class="lead mb-4">
+                <h1 class="mb-3 responsive-title">{{ __('lang.app_name') }}</h1>
+                <p class="lead mb-4 responsive-lead">
                     {{ __('lang.lead_text') }}
                 </p>
                 <p class="mb-1">
@@ -42,7 +44,7 @@
                 <p class="mb-3">
                     <strong>{{ __('lang.roles') }}:</strong> {{ auth()->user()->getRoleNames()->join(', ') }}
                 </p>
-                <div class="d-flex align-items-center gap-2 mt-2 flex-wrap">
+                <div class="d-flex align-items-center gap-2 mt-2 flex-wrap mobile-stack">
                     @canany(['view_own_mood_entries', 'view_public_mood_entries', 'view_psychologist_mood_entries'])
                         <a href="{{ route('mood_entries.index') }}" class="btn btn-outline-success">{{ __('lang.open_mood_entries') }}</a>
                     @endcanany
