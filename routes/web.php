@@ -5,6 +5,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\MoodEntryController;
 use App\Http\Controllers\MailDemoController;
 use App\Http\Controllers\LocalizationController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -20,9 +21,14 @@ Route::get('/locale/{locale}', [LocalizationController::class, 'switch'])->name(
 Route::middleware('auth')->group(function () {
 
     Route::get('/home', [PageController::class, 'home'])->name('home');
+    Route::get('/statistics', [PageController::class, 'statistics'])
+        ->middleware('permission:view_premium_analytics')
+        ->name('statistics');
     Route::post('/logout', [PageController::class, 'logout'])->name('logout');
     Route::get('/mail/demo', [MailDemoController::class, 'index'])->name('mail.demo');
     Route::post('/mail/demo', [MailDemoController::class, 'send'])->name('mail.demo.send');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
     Route::get('/mood_entries', [MoodEntryController::class, 'index'])
         ->middleware('permission:view_own_mood_entries|view_public_mood_entries|view_psychologist_mood_entries')
