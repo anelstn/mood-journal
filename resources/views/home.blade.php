@@ -42,15 +42,24 @@
                     <strong>{{ __('lang.logged_in_as') }}:</strong> {{ auth()->user()->name }}
                 </p>
                 <p class="mb-3">
-                    <strong>{{ __('lang.roles') }}:</strong> {{ auth()->user()->getRoleNames()->join(', ') }}
+                    <strong>{{ __('lang.roles') }}:</strong>
+                    @foreach(auth()->user()->getRoleNames() as $roleName)
+                        <span class="badge rounded-pill text-bg-secondary me-1">{{ __('lang.role_' . $roleName) }}</span>
+                    @endforeach
                 </p>
                 <div class="d-flex align-items-center gap-2 mt-2 flex-wrap mobile-stack">
                     @canany(['view_own_mood_entries', 'view_public_mood_entries', 'view_psychologist_mood_entries'])
                         <a href="{{ route('mood_entries.index') }}" class="btn btn-outline-success">{{ __('lang.open_mood_entries') }}</a>
                     @endcanany
+                    @can('view_premium_analytics')
+                        <a href="{{ route('statistics') }}" class="btn btn-outline-primary">{{ __('lang.statistics') }}</a>
+                    @endcan
+                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary">{{ __('lang.profile') }}</a>
                     <a href="{{ route('mail.demo') }}" class="btn btn-outline-dark">{{ __('lang.email_demo') }}</a>
                     @can('view_ads')
+                    @cannot('view_premium_analytics')
                         <button id="showAd" class="btn btn-primary">{{ __('lang.show_ad') }}</button>
+                    @endcannot
                     @endcan
                     <form action="{{ route('logout') }}" method="POST" class="ms-auto">
                         @csrf
@@ -69,60 +78,44 @@
         </div>
 
         @can('view_ads')
+        @cannot('view_premium_analytics')
         <div class="col-lg-4">
             <div id="adBox" class="card top-card text-center sticky-ad" style="display:none;">
                 <div class="card-body">
-                    <h5 class="card-title text-primary">{{ __('lang.ad_title') }}</h5>
+                    <h5 class="card-title text-primary">{{ __('lang.premium_ad_title') }}</h5>
                     <p id="adTextSmall" class="card-text mb-1">
-                        {{ __('lang.ad_small') }}
+                        {{ __('lang.premium_ad_small') }}
                     </p>
                     <p id="adTextFull" class="card-text" style="display:none;">
-                        {{ __('lang.ad_full') }}
+                        {{ __('lang.premium_ad_full') }}
                     </p>
+                    <div class="alert alert-light border mt-3 mb-2">
+                        <strong>{{ __('lang.premium_price_title') }}</strong><br>
+                        {{ __('lang.premium_price_text') }}
+                    </div>
                     <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
                         <button id="toggleText" class="btn btn-sm btn-outline-primary">{{ __('lang.learn_more') }}</button>
+                        <a href="{{ route('mail.demo') }}" class="btn btn-sm btn-success">{{ __('lang.upgrade_now') }}</a>
                         <button id="hideAd" class="btn btn-sm btn-outline-secondary">{{ __('lang.hide') }}</button>
                         <button id="stopAnim" class="btn btn-sm btn-outline-danger">{{ __('lang.stop') }}</button>
                     </div>
                 </div>
             </div>
         </div>
+        @endcannot
         @endcan
     </div>
+    @cannot('view_premium_analytics')
     <hr class="my-5">
-    @can('view_premium_analytics')
-    <h2 class="mb-4">{{ __('lang.premium_analytics') }}</h2>
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="card p-3 shadow">
-                <h5 class="text-center">{{ __('lang.chart_bar_weekly') }}</h5>
-                <canvas id="barChart"></canvas>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card p-3 shadow">
-                <h5 class="text-center">{{ __('lang.chart_line_monthly') }}</h5>
-                <canvas id="lineChart"></canvas>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card p-3 shadow">
-                <h5 class="text-center">{{ __('lang.chart_pie_monthly') }}</h5>
-                <canvas id="pieChart"></canvas>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card p-3 shadow">
-                <h5 class="text-center">{{ __('lang.chart_polar_yearly') }}</h5>
-                <canvas id="polarChart"></canvas>
-            </div>
-        </div>
-    </div>
-    @else
         <div class="alert alert-info">
             {{ __('lang.advanced_analytics_notice') }}
+            @can('view_ads')
+                <div class="mt-2">
+                    <a href="{{ route('mail.demo') }}" class="btn btn-sm btn-primary">{{ __('lang.upgrade_now') }}</a>
+                </div>
+            @endcan
         </div>
-    @endcan
+    @endcannot
 </div>
 <script>
 $(document).ready(function(){
@@ -148,6 +141,7 @@ $(document).ready(function(){
             $("#adBox, #adTextFull, #adTextSmall").stop();
         });
     }
+    @can('view_premium_analytics')
     const weekLabels = [
         @json(__('lang.week.mon')),
         @json(__('lang.week.tue')),
@@ -157,28 +151,13 @@ $(document).ready(function(){
         @json(__('lang.week.sat')),
         @json(__('lang.week.sun'))
     ];
-    const weekMoodData = [3, 4, 2, 5, 4, 3, 5];
-    const monthLabels = [
-        @json(__('lang.month_weeks.w1')),
-        @json(__('lang.month_weeks.w2')),
-        @json(__('lang.month_weeks.w3')),
-        @json(__('lang.month_weeks.w4'))
-    ];
-    const monthMoodData = [15, 18, 12, 20];
-    const monthMoodTypes = [
-        @json(__('lang.moods.happy')),
-        @json(__('lang.moods.sad')),
-        @json(__('lang.moods.angry')),
-        @json(__('lang.moods.relaxed'))
-    ];
-    const monthMoodDistribution = [45, 18, 10, 27];
-    const yearMoodTypes = [
-        @json(__('lang.moods.happy')),
-        @json(__('lang.moods.sad')),
-        @json(__('lang.moods.angry')),
-        @json(__('lang.moods.relaxed'))
-    ];
-    const yearMoodDistribution = [520, 210, 95, 330];
+    const weekMoodData = @json($analyticsData['weeklyData']);
+    const monthLabels = @json($analyticsData['monthLabels']);
+    const monthMoodData = @json($analyticsData['monthMoodData']);
+    const monthMoodTypes = @json($analyticsData['monthMoodTypes']);
+    const monthMoodDistribution = @json($analyticsData['monthMoodDistribution']);
+    const yearMoodTypes = @json($analyticsData['yearMoodTypes']);
+    const yearMoodDistribution = @json($analyticsData['yearMoodDistribution']);
 
     const barEl = document.getElementById("barChart");
     if (barEl) {
@@ -234,6 +213,7 @@ $(document).ready(function(){
         options: { responsive: true }
     });
     }
+    @endcan
 });
 </script>
 </body>

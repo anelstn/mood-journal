@@ -59,7 +59,6 @@ class RolePermissionSeeder extends Seeder
             'delete_own_mood_entries',
             'delete_own_moderator_replies',
             'view_premium_analytics',
-            'view_ads',
             'export_mood_data',
             'access_advanced_filters',
         ]);
